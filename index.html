@@ -90,26 +90,41 @@
       </div>
 
       <div class="hero-right">
-        <div class="console">
+        <div class="console" id="console">
           <div class="console-head">
-            <span class="ch-label">Terminal log</span>
+            <span class="ch-label">Terminal</span>
             <span class="ch-meta">david@portfolio:~</span>
           </div>
-          <div class="console-body">
-            <div class="t-line"><span class="t-cmd">$ git log --oneline</span></div>
-            <div class="t-line t-dim"><span class="t-hash">a3f2c1b</span> Deploy Schedula v2.0</div>
-            <div class="t-line t-dim"><span class="t-hash">7b4e9c0</span> Add blind-answer lock for experts</div>
-            <div class="t-line t-dim"><span class="t-hash">9d8e4a2</span> Add LSTM stock prediction model</div>
-            <div class="t-line t-dim"><span class="t-hash">5c7b3f9</span> ASL Robo-Hand servo calibration</div>
-            <div class="t-line t-dim"><span class="t-hash">2e1a8d4</span> Fix JWT refresh token edge case</div>
-            <div class="t-line"><span class="t-cmd">$ whoami</span></div>
-            <div class="t-line"><span class="t-out">david-ajidagba</span></div>
-            <div class="t-line"><span class="t-cmd">$ cat skills.txt</span></div>
-            <div class="t-line t-out">React &middot; Python &middot; Java &middot; FastAPI</div>
-            <div class="t-line t-out">PostgreSQL &middot; PyTorch &middot; Git</div>
-            <div class="t-line t-out">Raspberry Pi &middot; C &middot; Linux</div>
-            <div class="t-line"><span class="t-cmd t-blink">&#9608;</span></div>
+          <div class="console-body" id="console-body">
+            <div class="t-intro" id="t-intro">
+              <div class="t-line"><span class="t-cmd">$ git log --oneline</span></div>
+              <div class="t-line t-dim"><span class="t-hash">a3f2c1b</span> Deploy Schedula v2.0</div>
+              <div class="t-line t-dim"><span class="t-hash">7b4e9c0</span> Add blind-answer lock for experts</div>
+              <div class="t-line t-dim"><span class="t-hash">9d8e4a2</span> Add LSTM stock prediction model</div>
+              <div class="t-line t-dim"><span class="t-hash">5c7b3f9</span> ASL Robo-Hand servo calibration</div>
+              <div class="t-line t-dim"><span class="t-hash">2e1a8d4</span> Fix JWT refresh token edge case</div>
+              <div class="t-line"><span class="t-cmd">$ whoami</span></div>
+              <div class="t-line"><span class="t-out">david-ajidagba</span></div>
+              <div class="t-line"><span class="t-cmd">$ cat skills.txt</span></div>
+              <div class="t-line t-out">React &middot; Python &middot; Java &middot; FastAPI</div>
+              <div class="t-line t-out">PostgreSQL &middot; PyTorch &middot; Git</div>
+              <div class="t-line t-out">Raspberry Pi &middot; C &middot; Linux</div>
+            </div>
+            <!-- command output is added here by script.js -->
+            <div class="t-history" id="t-history" role="log" aria-live="polite"></div>
+            <div class="t-line t-prompt">
+              <label class="t-cmd" for="t-input">$</label>
+              <input class="t-input" id="t-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type help" aria-label="Terminal: type a command, for example help" />
+            </div>
           </div>
+        </div>
+
+        <div class="term-try" aria-label="Suggested commands">
+          <span class="tt-k">Try</span>
+          <button type="button" class="tt-cmd" data-cmd="ls projects">ls projects</button>
+          <button type="button" class="tt-cmd" data-cmd="open data-peaks">open data-peaks</button>
+          <button type="button" class="tt-cmd" data-cmd="whoami">whoami</button>
+          <button type="button" class="tt-cmd" data-cmd="help">help</button>
         </div>
       </div>
     </div>
@@ -218,6 +233,10 @@
           <a class="em-link" href="https://github.com/DavidAji06/Schedula" target="_blank" rel="noopener">Repository<span class="lr-arrow">&#8599;</span></a>
         </div>
         <div class="entry-body">
+          <div class="dims" aria-hidden="true">
+            <span class="dim dim-x"><span class="dim-rule"></span><span class="dim-label">frontend to database</span></span>
+            <span class="dim dim-y"><span class="dim-rule"></span><span class="dim-label">team of 1</span></span>
+          </div>
           <h3 class="entry-title">Schedula</h3>
           <p class="entry-desc">
             A full-stack productivity app with dark-themed calendar (weekly/monthly views),
@@ -271,6 +290,10 @@
           <a class="em-link" href="https://github.com/ThomasOpperPhillips/COMP10120-Group-Project-Y5" target="_blank" rel="noopener">Repository<span class="lr-arrow">&#8599;</span></a>
         </div>
         <div class="entry-body">
+          <div class="dims" aria-hidden="true">
+            <span class="dim dim-x"><span class="dim-rule"></span><span class="dim-label">year 1 group project</span></span>
+            <span class="dim dim-y"><span class="dim-rule"></span><span class="dim-label">team of 5</span></span>
+          </div>
           <h3 class="entry-title">The Stock Signal</h3>
           <p class="entry-desc">
             Dark-themed stock market dashboard with real-time chart visualisation and
@@ -327,6 +350,10 @@
           <a class="em-link" href="https://github.com/DavidAji06" target="_blank" rel="noopener">Repository<span class="lr-arrow">&#8599;</span></a>
         </div>
         <div class="entry-body">
+          <div class="dims" aria-hidden="true">
+            <span class="dim dim-x"><span class="dim-rule"></span><span class="dim-label">2 Picos + PCA9685</span></span>
+            <span class="dim dim-y"><span class="dim-rule"></span><span class="dim-label">24 h &middot; team of 4</span></span>
+          </div>
           <h3 class="entry-title">ASL Robo-Hand</h3>
           <p class="entry-desc">
             Built a robotic hand that signs the ASL alphabet in 24 hours at Hackabot.
@@ -388,6 +415,10 @@
           <a class="em-link" href="https://github.com/Harrishayy/tiramisu" target="_blank" rel="noopener">Repository<span class="lr-arrow">&#8599;</span></a>
         </div>
         <div class="entry-body">
+          <div class="dims" aria-hidden="true">
+            <span class="dim dim-x"><span class="dim-rule"></span><span class="dim-label">1 of 50 from 1000+</span></span>
+            <span class="dim dim-y"><span class="dim-rule"></span><span class="dim-label">sole frontend dev</span></span>
+          </div>
           <h3 class="entry-title">Tiramisu</h3>
           <p class="entry-desc">
             A Google AI hackathon project that integrates the Gemini and YouTube Data APIs to create storyboards from trending video data.
@@ -439,6 +470,10 @@
           <a class="em-link" href="https://github.com/DavidAji06/Data_Peaks" target="_blank" rel="noopener">Repository<span class="lr-arrow">&#8599;</span></a>
         </div>
         <div class="entry-body">
+          <div class="dims" aria-hidden="true">
+            <span class="dim dim-x"><span class="dim-rule"></span><span class="dim-label">~15k events scored</span></span>
+            <span class="dim dim-y"><span class="dim-rule"></span><span class="dim-label">48 h &middot; team of 5</span></span>
+          </div>
           <h3 class="entry-title">Data Peaks</h3>
           <p class="entry-desc">
             An early-warning loop for ACAPS that pairs an ML pipeline with a small panel of humanitarian experts.
