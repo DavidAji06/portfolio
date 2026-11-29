@@ -33,6 +33,16 @@
     <span class="si-name" id="si-name">Cover</span>
   </div>
 
+  <!-- scroll ruler: section ticks are added by script.js -->
+  <div class="ruler" id="ruler" aria-hidden="true">
+    <div class="ruler-scale"></div>
+    <div class="ruler-ticks" id="ruler-ticks"></div>
+    <div class="ruler-marker" id="ruler-marker">
+      <span class="rm-read" id="rm-read">000</span>
+      <span class="rm-line"></span>
+    </div>
+  </div>
+
   <header class="nav" id="nav">
     <a href="#home" class="nav-mark">
       <span class="nav-mark-initials">D.A</span>
@@ -88,6 +98,7 @@
           <div class="console-body">
             <div class="t-line"><span class="t-cmd">$ git log --oneline</span></div>
             <div class="t-line t-dim"><span class="t-hash">a3f2c1b</span> Deploy Schedula v2.0</div>
+            <div class="t-line t-dim"><span class="t-hash">7b4e9c0</span> Add blind-answer lock for experts</div>
             <div class="t-line t-dim"><span class="t-hash">9d8e4a2</span> Add LSTM stock prediction model</div>
             <div class="t-line t-dim"><span class="t-hash">5c7b3f9</span> ASL Robo-Hand servo calibration</div>
             <div class="t-line t-dim"><span class="t-hash">2e1a8d4</span> Fix JWT refresh token edge case</div>
@@ -157,7 +168,7 @@
             <span class="ro-k">Full-stack projects</span>
           </div>
           <div class="ro-cell">
-            <span class="ro-v">3+</span>
+            <span class="ro-v">5+</span>
             <span class="ro-k">Hackathons</span>
           </div>
           <div class="ro-cell">
@@ -194,7 +205,7 @@
       <span class="head-num">02</span>
       <h2 class="head-title">Selected work</h2>
       <span class="head-rule"></span>
-      <span class="head-note">4 records</span>
+      <span class="head-note">5 records</span>
     </div>
 
     <div class="log">
@@ -218,6 +229,38 @@
             <li>Supabase</li><li>JWT</li><li>Vite</li>
           </ul>
         </div>
+        <figure class="schem">
+          <svg viewBox="0 0 240 150" role="img" aria-label="Schedula request flow: a React frontend on Vercel calls a FastAPI backend on Render with JWT auth. The API reads and writes PostgreSQL on Supabase and sends prompts to Gemini to create events from plain language.">
+            <path class="s-dim" d="M6 10 V18 M6 14 H70 M170 14 H234 M234 10 V18"/>
+            <text class="s-note" x="120" y="16" text-anchor="middle">BUILT SOLO, END TO END</text>
+            <path class="s-box" d="M6 30 H64 V62 H6 Z"/>
+            <text x="35" y="44" text-anchor="middle">REACT</text>
+            <text class="s-sub" x="35" y="54" text-anchor="middle">VERCEL</text>
+            <path class="s-wire" d="M64 46 H90"/>
+            <path class="s-head" d="M86 43 L90 46 L86 49"/>
+            <text class="s-tag" x="77" y="41" text-anchor="middle">JWT</text>
+            <path class="s-box" d="M91 30 H149 V62 H91 Z"/>
+            <text x="120" y="44" text-anchor="middle">FASTAPI</text>
+            <text class="s-sub" x="120" y="54" text-anchor="middle">RENDER</text>
+            <path class="s-wire" d="M149 46 H175"/>
+            <path class="s-head" d="M171 43 L175 46 L171 49"/>
+            <text class="s-tag" x="162" y="41" text-anchor="middle">SQL</text>
+            <path class="s-box" d="M176 30 H234 V62 H176 Z"/>
+            <text x="205" y="44" text-anchor="middle">POSTGRES</text>
+            <text class="s-sub" x="205" y="54" text-anchor="middle">SUPABASE</text>
+            <path class="s-wire" d="M120 62 V103"/>
+            <path class="s-head" d="M117 99 L120 103 L123 99"/>
+            <text class="s-tag" x="125" y="86">PROMPT</text>
+            <path class="s-box" d="M91 104 H149 V136 H91 Z"/>
+            <text x="120" y="118" text-anchor="middle">GEMINI</text>
+            <text class="s-sub" x="120" y="128" text-anchor="middle">NLP EVENTS</text>
+            <path class="s-dim" d="M35 62 V112"/>
+            <text class="s-note" x="6" y="122">WEEK + MONTH VIEWS</text>
+            <text class="s-note" x="6" y="131">RECURRING EVENTS</text>
+            <text class="s-note" x="6" y="140">SWIPE DAY VIEW</text>
+          </svg>
+          <figcaption class="schem-cap"><span>Fig. 01</span>Request flow</figcaption>
+        </figure>
       </article>
 
       <article class="entry">
@@ -239,6 +282,41 @@
             <li>PyTorch</li><li>SQLite</li><li>Python</li>
           </ul>
         </div>
+        <figure class="schem">
+          <svg viewBox="0 0 240 150" role="img" aria-label="The Stock Signal pipeline: historical prices train a PyTorch LSTM, whose predictions are served by a Flask API backed by SQLite to a React and Chart.js dashboard.">
+            <path class="s-box" d="M6 16 H64 V46 H6 Z"/>
+            <text x="35" y="29" text-anchor="middle">PRICES</text>
+            <text class="s-sub" x="35" y="39" text-anchor="middle">HISTORICAL</text>
+            <path class="s-wire" d="M64 31 H90"/>
+            <path class="s-head" d="M86 28 L90 31 L86 34"/>
+            <text class="s-tag" x="77" y="26" text-anchor="middle">TRAIN</text>
+            <path class="s-box" d="M91 16 H149 V46 H91 Z"/>
+            <text x="120" y="29" text-anchor="middle">LSTM</text>
+            <text class="s-sub" x="120" y="39" text-anchor="middle">PYTORCH</text>
+            <path class="s-wire" d="M149 31 H175"/>
+            <path class="s-head" d="M171 28 L175 31 L171 34"/>
+            <text class="s-tag" x="162" y="26" text-anchor="middle">PRED</text>
+            <path class="s-box" d="M176 16 H234 V46 H176 Z"/>
+            <text x="205" y="29" text-anchor="middle">FLASK</text>
+            <text class="s-sub" x="205" y="39" text-anchor="middle">REST API</text>
+            <path class="s-wire" d="M220 46 V104"/>
+            <path class="s-box" d="M176 104 H234 V134 H176 Z"/>
+            <text x="205" y="117" text-anchor="middle">SQLITE</text>
+            <text class="s-sub" x="205" y="127" text-anchor="middle">STORE</text>
+            <path class="s-wire" d="M190 46 V75 H120 V103"/>
+            <path class="s-head" d="M117 99 L120 103 L123 99"/>
+            <text class="s-tag" x="125" y="71">JSON</text>
+            <path class="s-box" d="M91 104 H149 V134 H91 Z"/>
+            <text x="120" y="117" text-anchor="middle">REACT</text>
+            <text class="s-sub" x="120" y="127" text-anchor="middle">CHART.JS</text>
+            <path class="s-wire" d="M91 119 H65"/>
+            <path class="s-head" d="M69 116 L65 119 L69 122"/>
+            <path class="s-box" d="M6 98 H64 V140 H6 Z"/>
+            <path class="s-line" d="M10 134 L16 128 L22 131 L28 122 L34 125 L40 116"/>
+            <path class="s-wire" d="M40 116 L46 112 L52 114 L60 103"/>
+          </svg>
+          <figcaption class="schem-cap"><span>Fig. 02</span>Prediction pipeline</figcaption>
+        </figure>
       </article>
 
       <article class="entry">
@@ -261,6 +339,45 @@
             <li>PCA9685</li><li>Serial</li><li>Hardware</li>
           </ul>
         </div>
+        <figure class="schem">
+          <svg viewBox="0 0 240 150" role="img" aria-label="ASL Robo-Hand wiring: a joystick on Pico 1 sends commands over USB serial to a grid UI on the laptop, which sends the chosen sign over USB serial to Pico 2. Pico 2 drives a PCA9685 PWM board over I2C, which moves the finger servos.">
+            <path class="s-box" d="M6 16 H64 V46 H6 Z"/>
+            <text x="35" y="29" text-anchor="middle">PICO 1</text>
+            <text class="s-sub" x="35" y="39" text-anchor="middle">JOYSTICK</text>
+            <path class="s-wire" d="M64 31 H90"/>
+            <path class="s-head" d="M86 28 L90 31 L86 34"/>
+            <text class="s-tag" x="77" y="26" text-anchor="middle">USB</text>
+            <path class="s-box" d="M91 16 H149 V46 H91 Z"/>
+            <text x="120" y="29" text-anchor="middle">LAPTOP</text>
+            <text class="s-sub" x="120" y="39" text-anchor="middle">GRID UI</text>
+            <path class="s-wire" d="M149 31 H175"/>
+            <path class="s-head" d="M171 28 L175 31 L171 34"/>
+            <text class="s-tag" x="162" y="26" text-anchor="middle">USB</text>
+            <path class="s-box" d="M176 16 H234 V46 H176 Z"/>
+            <text x="205" y="29" text-anchor="middle">PICO 2</text>
+            <text class="s-sub" x="205" y="39" text-anchor="middle">HAND</text>
+            <path class="s-wire" d="M205 46 V67"/>
+            <path class="s-head" d="M202 63 L205 67 L208 63"/>
+            <text class="s-tag" x="210" y="60">I2C</text>
+            <path class="s-box" d="M176 68 H234 V94 H176 Z"/>
+            <text x="205" y="79" text-anchor="middle">PCA9685</text>
+            <text class="s-sub" x="205" y="88" text-anchor="middle">PWM DRIVER</text>
+            <path class="s-wire" d="M176 81 H24"/>
+            <path class="s-wire" d="M24 81 V110"/>
+            <path class="s-box" d="M16 110 H32 V124 H16 Z"/>
+            <path class="s-wire" d="M52 81 V110"/>
+            <path class="s-box" d="M44 110 H60 V124 H44 Z"/>
+            <path class="s-wire" d="M80 81 V110"/>
+            <path class="s-box" d="M72 110 H88 V124 H72 Z"/>
+            <path class="s-wire" d="M108 81 V110"/>
+            <path class="s-box" d="M100 110 H116 V124 H100 Z"/>
+            <path class="s-wire" d="M136 81 V110"/>
+            <path class="s-box" d="M128 110 H144 V124 H128 Z"/>
+            <text x="152" y="118">SERVOS</text>
+            <text class="s-note" x="152" y="128">ANGLE MAPPINGS</text>
+          </svg>
+          <figcaption class="schem-cap"><span>Fig. 03</span>Wiring</figcaption>
+        </figure>
       </article>
 
       <article class="entry">
@@ -280,6 +397,92 @@
             <li>TypeScript</li><li>Python</li><li>CSS</li>
           </ul>
         </div>
+        <figure class="schem">
+          <svg viewBox="0 0 240 150" role="img" aria-label="Tiramisu pipeline: a business brief and trending YouTube Shorts data go into Gemini, which generates a three-frame storyboard with a script, a visual and its reasoning for each frame.">
+            <path class="s-box" d="M6 10 H64 V36 H6 Z"/>
+            <text x="35" y="21" text-anchor="middle">BRIEF</text>
+            <text class="s-sub" x="35" y="30" text-anchor="middle">BUSINESS</text>
+            <path class="s-box" d="M6 50 H64 V76 H6 Z"/>
+            <text x="35" y="61" text-anchor="middle">SHORTS</text>
+            <text class="s-sub" x="35" y="70" text-anchor="middle">YOUTUBE API</text>
+            <path class="s-wire" d="M64 23 H78 V43 H90"/>
+            <path class="s-wire" d="M64 63 H78 V43"/>
+            <path class="s-head" d="M86 40 L90 43 L86 46"/>
+            <path class="s-box" d="M91 30 H149 V56 H91 Z"/>
+            <text x="120" y="41" text-anchor="middle">GEMINI</text>
+            <text class="s-sub" x="120" y="50" text-anchor="middle">GENERATE</text>
+            <path class="s-wire" d="M120 56 V99"/>
+            <path class="s-head" d="M117 95 L120 99 L123 95"/>
+            <path class="s-dim" d="M160 16 V58"/>
+            <text class="s-tag" x="166" y="23">PER FRAME</text>
+            <text class="s-note" x="166" y="34">SCRIPT</text>
+            <text class="s-note" x="166" y="44">VISUAL</text>
+            <text class="s-note" x="166" y="54">REASONING</text>
+            <path class="s-box" d="M6 100 H234 V142 H6 Z"/>
+            <path class="s-dim" d="M10 103h4v3h-4z M22 103h4v3h-4z M34 103h4v3h-4z M46 103h4v3h-4z M58 103h4v3h-4z M70 103h4v3h-4z M82 103h4v3h-4z M94 103h4v3h-4z M106 103h4v3h-4z M118 103h4v3h-4z M130 103h4v3h-4z M142 103h4v3h-4z M154 103h4v3h-4z M166 103h4v3h-4z M178 103h4v3h-4z M190 103h4v3h-4z M202 103h4v3h-4z M214 103h4v3h-4z M226 103h4v3h-4z M10 136h4v3h-4z M22 136h4v3h-4z M34 136h4v3h-4z M46 136h4v3h-4z M58 136h4v3h-4z M70 136h4v3h-4z M82 136h4v3h-4z M94 136h4v3h-4z M106 136h4v3h-4z M118 136h4v3h-4z M130 136h4v3h-4z M142 136h4v3h-4z M154 136h4v3h-4z M166 136h4v3h-4z M178 136h4v3h-4z M190 136h4v3h-4z M202 136h4v3h-4z M214 136h4v3h-4z M226 136h4v3h-4z"/>
+            <path class="s-box" d="M14 109 H80 V133 H14 Z"/>
+            <text class="s-sub" x="47" y="123" text-anchor="middle">FRAME 01</text>
+            <path class="s-box" d="M87 109 H153 V133 H87 Z"/>
+            <text class="s-sub" x="120" y="123" text-anchor="middle">FRAME 02</text>
+            <path class="s-box" d="M160 109 H226 V133 H160 Z"/>
+            <text class="s-sub" x="193" y="123" text-anchor="middle">FRAME 03</text>
+          </svg>
+          <figcaption class="schem-cap"><span>Fig. 04</span>Storyboard pipeline</figcaption>
+        </figure>
+      </article>
+
+      <article class="entry">
+        <span class="entry-no">05</span>
+        <div class="entry-meta">
+          <span class="em-row"><span class="em-k">Class</span><span class="em-v">Backend</span></span>
+          <span class="em-row"><span class="em-k">Type</span><span class="em-v">Hackathon for Good</span></span>
+          <a class="em-link" href="https://github.com/DavidAji06/Data_Peaks" target="_blank" rel="noopener">Repository<span class="lr-arrow">&#8599;</span></a>
+        </div>
+        <div class="entry-body">
+          <h3 class="entry-title">Data Peaks</h3>
+          <p class="entry-desc">
+            An early-warning loop for ACAPS that pairs an ML pipeline with a small panel of humanitarian experts.
+            The pipeline flags shifting crises from ~15,000 access events, then experts give a blind forecast
+            in under two minutes, choosing their own level of anonymity. Led the backend: REST API, database
+            schema, blind-answer and anonymity rules, and Brier-scored forecasting.
+          </p>
+          <ul class="stack">
+            <li>FastAPI</li><li>SQLAlchemy</li><li>SQLite</li>
+            <li>Python</li><li>pytest</li><li>Next.js</li>
+          </ul>
+        </div>
+        <figure class="schem">
+          <svg viewBox="0 0 240 150" role="img" aria-label="Data Peaks expert loop: ML-scored events raise an alert, a moderator asks the expert panel, experts answer blind before seeing the group, answers are Brier scored when the question resolves, and track records feed back into who gets asked.">
+            <path class="s-box" d="M6 14 H64 V42 H6 Z"/>
+            <text x="35" y="26" text-anchor="middle">EVENTS</text>
+            <text class="s-sub" x="35" y="36" text-anchor="middle">ML SCORED</text>
+            <path class="s-wire" d="M64 28 H95"/>
+            <path class="s-head" d="M91 25 L95 28 L91 31"/>
+            <text class="s-tag" x="80" y="23" text-anchor="middle">ALERT</text>
+            <path class="s-box" d="M96 14 H154 V42 H96 Z"/>
+            <text x="125" y="26" text-anchor="middle">ASK</text>
+            <text class="s-sub" x="125" y="36" text-anchor="middle">MODERATOR</text>
+            <path class="s-wire" d="M154 28 H208 V59"/>
+            <path class="s-head" d="M205 55 L208 59 L211 55"/>
+            <path class="s-box" d="M182 60 H234 V88 H182 Z"/>
+            <text x="208" y="72" text-anchor="middle">ANSWER</text>
+            <text class="s-sub" x="208" y="82" text-anchor="middle">BLIND FIRST</text>
+            <path class="s-wire" d="M208 88 V120 H155"/>
+            <path class="s-head" d="M159 117 L155 120 L159 123"/>
+            <text class="s-tag" x="162" y="115">RESOLVES</text>
+            <path class="s-box" d="M96 106 H154 V134 H96 Z"/>
+            <text x="125" y="118" text-anchor="middle">SCORE</text>
+            <text class="s-sub" x="125" y="128" text-anchor="middle">BRIER</text>
+            <path class="s-wire" d="M125 106 V43"/>
+            <path class="s-head" d="M122 47 L125 43 L128 47"/>
+            <text class="s-tag" x="120" y="78" text-anchor="end">TRACK RECORD</text>
+            <text class="s-tag" x="6" y="108">NOTES</text>
+            <text class="s-note" x="6" y="117">3 ANONYMITY LEVELS</text>
+            <text class="s-note" x="6" y="126">PUBLIC SEES GROUP</text>
+            <text class="s-note" x="6" y="135">VIEW AT 5+ ONLY</text>
+          </svg>
+          <figcaption class="schem-cap"><span>Fig. 05</span>Expert loop</figcaption>
+        </figure>
       </article>
 
     </div>
@@ -354,6 +557,18 @@
           <p>Selected as 1 of 50 hackers from 1000+ applicants at the Google AI hackathon.</p>
           <p>Spearheaded frontend development for "Tiramisu," integrating the Gemini and YouTube Data APIs to turn trending video data
             into ready-to-shoot storyboards, a low-cost marketing alternative for small businesses.</p>
+        </div>
+      </li>
+
+      <li class="ledger-row">
+        <div class="lr-date"><span>2026</span></div>
+        <div class="lr-body">
+          <h4 class="lr-title">Hackathon for Good #8<span class="lr-tag">48-hour</span></h4>
+          <p>Took on the ACAPS "Ground Truth" challenge in The Hague with a team of 5, building Data Peaks:
+            an early-warning loop that asks humanitarian experts focused questions as a crisis shifts.</p>
+          <p>Led backend development in FastAPI: designed the database, a blind-answer lock to prevent anchoring,
+            expert-controlled anonymity levels and Brier scoring. Also set up the team repo and branches, wrote
+            the API docs, and merged five feature branches before the demo.</p>
         </div>
       </li>
 

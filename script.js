@@ -117,6 +117,38 @@ if (!reduceMotion) {
   });
 }
 
+// Project schematics: each line draws itself in document order when the figure scrolls into view.
+// Trick: set the dash length to the path's full length, offset it by the same amount (hidden),
+// then transition the offset to 0 so the stroke "draws" from start to end.
+const schems = document.querySelectorAll('.schem');
+
+if (schems.length && !reduceMotion && 'IntersectionObserver' in window) {
+  schems.forEach((fig) => {
+    let t = 0;
+    fig.querySelectorAll('path, text').forEach((el) => {
+      if (el.tagName.toLowerCase() === 'path') {
+        const len = Math.ceil(el.getTotalLength()) + 1;
+        el.style.setProperty('--len', len);
+        el.style.setProperty('--d', t + 'ms');
+        t += 70;
+      } else {
+        el.style.setProperty('--d', (t + 120) + 'ms');
+      }
+    });
+    fig.classList.add('armed');
+  });
+
+  const drawObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('drawn');
+      drawObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.35 });
+
+  schems.forEach((fig) => drawObserver.observe(fig));
+}
+
 const sheets = [
   { id: 'home',       num: '00', name: 'Cover' },
   { id: 'about',      num: '01', name: 'About' },
@@ -124,6 +156,59 @@ const sheets = [
   { id: 'experience', num: '03', name: 'Experience' },
   { id: 'contact',    num: '04', name: 'Contact' },
 ];
+
+// Scroll ruler: one tick per section, plus a marker that tracks scroll progress.
+const ruler = document.getElementById('ruler');
+const rulerTicks = [];
+
+if (ruler) {
+  const tickBox = document.getElementById('ruler-ticks');
+  const marker = document.getElementById('ruler-marker');
+  const readout = document.getElementById('rm-read');
+
+  sheets.forEach((s) => {
+    const section = document.getElementById(s.id);
+    if (!section) return;
+    const tick = document.createElement('div');
+    tick.className = 'ruler-tick';
+    tick.dataset.id = s.id;
+    tick.innerHTML = '<span>' + s.num + '</span>';
+    tickBox.appendChild(tick);
+    rulerTicks.push({ el: tick, section });
+  });
+
+  let maxScroll = 1;
+  let rulerH = 0;
+
+  const updateRuler = () => {
+    const p = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    marker.style.transform = 'translateY(' + (p * rulerH) + 'px) translateY(-50%)';
+    readout.textContent = String(Math.round(p * 100)).padStart(3, '0');
+  };
+
+  // Section positions change when fonts load or the window resizes, so recompute them.
+  const layoutRuler = () => {
+    maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    rulerH = ruler.clientHeight;
+    rulerTicks.forEach(({ el, section }) => {
+      const top = section.getBoundingClientRect().top + window.scrollY;
+      el.style.top = (Math.min(1, top / maxScroll) * rulerH) + 'px';
+    });
+    updateRuler();
+  };
+
+  let queued = false;
+  window.addEventListener('scroll', () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; updateRuler(); });
+  }, { passive: true });
+
+  window.addEventListener('resize', layoutRuler);
+  window.addEventListener('load', layoutRuler);
+  if ('ResizeObserver' in window) new ResizeObserver(layoutRuler).observe(document.body);
+  layoutRuler();
+}
 
 const siNum = document.getElementById('si-num');
 const siName = document.getElementById('si-name');
@@ -137,14 +222,17 @@ const setSheet = (id) => {
   navLinks.forEach((link) => {
     link.classList.toggle('current', link.getAttribute('href') === '#' + id);
   });
+  rulerTicks.forEach(({ el }) => {
+    el.classList.toggle('current', el.dataset.id === id);
+  });
 };
 
+// Watch a thin line 40% down the screen: whichever section crosses it is current.
+// This works however tall a section is (ratio thresholds fail on long sections, e.g. on phones).
 const sheetObserver = new IntersectionObserver((entries) => {
-  const visible = entries
-    .filter((e) => e.isIntersecting)
-    .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+  const visible = entries.find((e) => e.isIntersecting);
   if (visible) setSheet(visible.target.id);
-}, { threshold: [0.15, 0.4, 0.7], rootMargin: '-20% 0px -35% 0px' });
+}, { threshold: 0, rootMargin: '-40% 0px -59% 0px' });
 
 sheets.forEach((s) => {
   const el = document.getElementById(s.id);
